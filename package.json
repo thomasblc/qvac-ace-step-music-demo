@@ -1,0 +1,28 @@
+{
+  "name": "qvac-ace-step-music-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local AI music studio demo: ACE-Step 1.5 music, sound effects and voices, all on your own machine with the QVAC SDK.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@qvac/audiogen-ggml": "^0.5.1",
+    "@qvac/sdk": "^0.26.0",
+    "@qvac/tts-ggml": "^0.11.0",
+    "bare-runtime": "^1.34.1"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "qvac",
+    "music-generation",
+    "ace-step",
+    "on-device",
+    "local-ai",
+    "text-to-music"
+  ]
+}

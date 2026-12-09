@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QVAC Music Studio Demo</title>
+<link rel="icon" href="assets/qvac-favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="prompt">
+
+<!-- One sprite, so an icon is a <use> and never an emoji. -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29c-.39-.39-1.02-.39-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41l-2.33-2.35zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12-2.44 2.44z"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+  <symbol id="i-panel" viewBox="0 -960 960 960"><path fill="currentColor" d="M641.92-336.54v-286.92L498.08-480l143.84 143.46ZM212.31-140q-29.92 0-51.12-21.19Q140-182.39 140-212.31v-535.38q0-29.92 21.19-51.12Q182.39-820 212.31-820h535.38q29.92 0 51.12 21.19Q820-777.61 820-747.69v535.38q0 29.92-21.19 51.12Q777.61-140 747.69-140H212.31ZM320-200v-560H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85H320Zm60 0h367.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-535.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H380v560Zm-60 0H200h120Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 -960 960 960"><path fill="currentColor" d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></symbol>
+  <symbol id="i-burst" viewBox="0 -960 960 960"><path fill="currentColor" d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z"/></symbol>
+  <symbol id="i-pack" viewBox="0 -960 960 960"><path fill="currentColor" d="M440-183v-274L200-596v274l240 139Zm80 0 240-139v-274L520-457v274Zm-80 92L160-252q-19-11-29.5-29T120-321v-318q0-22 10.5-40t29.5-29l280-161q19-11 40-11t40 11l280 161q19 11 29.5 29t10.5 40v318q0 22-10.5 40T800-252L520-91q-19 11-40 11t-40-11Zm200-528 77-44-237-137-78 45 238 136Zm-160 93 78-45-237-137-78 45 237 137Z"/></symbol>
+  <symbol id="i-panel-open" viewBox="0 -960 960 960"><path fill="currentColor" d="M498.08-623.46v286.92L641.92-480 498.08-623.46ZM212.31-140q-29.92 0-51.12-21.19Q140-182.39 140-212.31v-535.38q0-29.92 21.19-51.12Q182.39-820 212.31-820h535.38q29.92 0 51.12 21.19Q820-777.61 820-747.69v535.38q0 29.92-21.19 51.12Q777.61-140 747.69-140H212.31ZM320-200v-560H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85H320Zm60 0h367.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-535.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H380v560Zm-60 0H200h120Z"/></symbol>
+  <symbol id="i-tracks" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h10v3H3zM8 10.5h13v3H8zM3 16h9v3H3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path fill="currentColor" d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 8c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm-6 4c.22-.72 3.31-2 6-2 2.7 0 5.8 1.29 6 2H3zm13.76-10.36c.9 1.47.9 3.25 0 4.72L18.1 15c1.83-2.2 1.83-5.3 0-7.5l-1.34 1.14zM20.07 2 18.73 3.34c2.88 3.08 2.88 7.74 0 10.82l1.34 1.34c3.63-3.78 3.63-9.72 0-13.5z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="currentColor" d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path fill="currentColor" d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></symbol>
+</svg>
+
+<div class="shell">
+
+<!-- The sidebar: where you are, in an app that now has places. -->
+<nav class="side">
+  <div class="side-brand">
+    <div class="side-logo-row">
+      <img class="wordmark" src="assets/qvac-wordmark.svg" alt="QVAC" width="86">
+      <button class="btn icon side-collapse" id="side-toggle" title="Collapse or open the sidebar"><svg class="icon"><use id="side-toggle-icon" href="#i-panel"/></svg></button>
+    </div>
+    <div class="side-name">Music Studio</div>
+    <span class="verb demo-pill">DEMO</span>
+  </div>
+  <div class="side-nav">
+    <button class="nav-item on" id="nav-create" data-view="create"><svg class="icon"><use href="#i-note"/></svg> Music</button>
+    <button class="nav-item" id="nav-voice" data-view="voice"><svg class="icon"><use href="#i-mic"/></svg> Voice</button>
+    <button class="nav-item" id="nav-createvoice" data-view="createvoice"><svg class="icon"><use href="#i-speak"/></svg> Create voice</button>
+    <button class="nav-item" id="nav-soundfx" data-view="soundfx"><svg class="icon"><use href="#i-burst"/></svg> Sound FX</button>
+    <button class="nav-item" id="nav-arrange" data-view="arrange"><svg class="icon"><use href="#i-tracks"/></svg> Arrange</button>
+    <button class="nav-item" id="nav-library" data-view="library"><svg class="icon"><use href="#i-import"/></svg> Library</button>
+  </div>
+  <div class="side-foot">
+    <p class="side-note"><span class="side-note-grey">A demo built with the QVAC SDK.</span> <span class="side-note-green">Every model runs on this machine.</span><span id="engine-chip" hidden></span></p>
+    <button class="chip btnlike" id="open-detail" title="Models, capabilities and machine">More info</button>
+  </div>
+</nav>
+
+<div class="work">
+<header class="topbar">
+  <h1 class="view-title" id="view-title">Music</h1>
+
+  <!-- The two ways to drive the same sheet. -->
+  <div class="modes" role="tablist" aria-label="Mode" id="modes">
+    <button class="mode on" data-m="prompt" role="tab" aria-selected="true">Wish</button>
+    <button class="mode" data-m="manual" role="tab" aria-selected="false">Craft</button>
+  </div>
+
+  <div class="spacer"></div>
+</header>
+
+<main class="desk" id="view-create">
+
+  <section class="stage">
+    <div class="scroll" id="stage-scroll">
+
+      <!-- ============ prompt mode ============ -->
+      <section class="block" id="block-brief">
+        <textarea id="brief" rows="3" spellcheck="false"
+          placeholder="Describe the music. What it is for, how it should feel, how long. One sentence is enough."></textarea>
+
+        <div class="adapt-panel" id="adapt-panel" hidden>
+          <p class="quiet">Changes in <em class="diff-add">green</em> stay; <em class="diff-del">struck words</em> go. The idea is yours; the dialect is the model's.</p>
+          <p id="adapt-diff"></p>
+          <div class="qc-actions">
+            <button class="btn primary" id="adapt-apply">Apply</button>
+            <button class="btn" id="adapt-x">Keep mine</button>
+          </div>
+        </div>
+
+        <div class="guide-row" id="guide-row">
+          <button class="verb" id="guide-up" title="A style card the writer reads through every brief: .md, .txt, .csv or .json.">Upload style guide</button>
+          <span id="guide-state" class="quiet">none</span>
+          <button class="verb danger" id="guide-rm" hidden>Remove</button>
+          <input type="file" id="guide-file" accept=".md,.txt,.markdown,.csv,.json" hidden>
+          <button class="verb" id="ref-up" title="A song to cover: its composition, re-played in the style on the sheet.">Drop Song file</button>
+          <span id="song-state" class="quiet">none</span>
+          <button class="verb" id="song-cover" hidden title="Make music re-performs this song's composition in the style on the sheet.">Cover it</button>
+          <input type="file" id="ref-file" accept="audio/*,video/*" hidden>
+          <button class="verb" id="do-adapt" title="Rewrites your idea with the words and rules this model follows best, and shows what changed.">Boost prompt for model</button>
+          <button class="verb" id="do-expand" title="The writing model turns the brief into a full sheet below, for you to shape before making music.">Write the sheet</button>
+        </div>
+
+        <div class="starters" id="starters"></div>
+
+        <div class="voices-row" id="wish-voices-row" style="margin-top:12px">
+          <label>Voices
+            <span class="switch"><input type="checkbox" id="wish-voices"><span id="wish-voices-label">off</span></span>
+          </label>
+          <span class="lang-inline wish-takes">
+            <label for="wish-takes">Takes <em class="counter" id="wish-takes-out">2</em></label>
+            <input type="range" id="wish-takes" min="1" max="4" step="1" value="2">
+          </span>
+        </div>
+
+        <p class="quiet wish-note" id="wish-note">Wish keeps every take safe: a pinned key, up to four instruments, a warm clean master. Name a genre and a mood; push further in Craft.</p>
+
+        <div class="actions">
+          <button class="btn primary big" id="do-wish"><svg class="icon"><use href="#i-wand"/></svg> Make music</button>
+          <button class="btn primary big" id="do-make"><svg class="icon"><use href="#i-wand"/></svg> Make music</button>
+          <span class="warn-inline" id="brief-warn" hidden></span>
+        </div>
+      </section>
+
+      <!-- ============ the sheet, shared by both modes ============ -->
+      <section class="block sheet" id="block-sheet">
+        <button class="sheet-toggle" id="sheet-toggle" aria-expanded="false">
+          <svg class="icon chev"><use href="#i-chev"/></svg>
+          <span>Sheet</span>
+          <em id="sheet-summary"></em>
+        </button>
+
+        <div class="sheet-body" id="sheet-body">
+          <div class="kept" id="kept" hidden></div>
+
+          <details class="acc" open>
+          <summary>Style</summary>
+          <div class="acc-body">
+          <div class="field">
+            <label for="caption">Style
+              <button type="button" class="help" aria-label="What this means" title="Prose, not a tag list. 15 to 25 words. Name a genre and at least two instruments, and say &quot;no percussion&quot; if there should be none. Never put a tempo or a key here."><svg class="icon"><use href="#i-help"/></svg></button>
+              <em class="counter" id="caption-count"></em>
+            </label>
+            <textarea id="caption" rows="2" spellcheck="false"
+              placeholder="Ambient orchestral underscore, low sustained cellos, breathy choir pad, no percussion, deep reverb"></textarea>
+
+            <!-- The same two helpers as Prompt mode, acting on the style text. -->
+            <div class="guide-row" id="guide-row-m">
+              <button class="verb" id="guide-up-m" title="A style card the writer reads through every brief: .md, .txt, .csv or .json.">Upload style guide</button>
+              <span id="guide-state-m" class="quiet">none</span>
+              <button class="verb danger" id="guide-rm-m" hidden>Remove</button>
+              <input type="file" id="guide-file-m" accept=".md,.txt,.markdown,.csv,.json" hidden>
+              <button class="verb" id="ref-up-m" title="A song to cover: its composition, re-played in the style on the sheet.">Drop Song file</button>
+          <span id="song-state-m" class="quiet">none</span>
+          <button class="verb" id="song-cover-m" hidden title="Make music re-performs this song's composition in the style on the sheet.">Cover it</button>
+              <input type="file" id="ref-file-m" accept="audio/*,video/*" hidden>
+              <button class="verb" id="do-adapt-m" title="Rewrites the style text with the words and rules this model follows best, and shows what changed.">Boost prompt for model</button>
+            </div>
+            <div class="adapt-panel" id="adapt-panel-m" hidden>
+              <p class="quiet">Changes in <em class="diff-add">green</em> stay; <em class="diff-del">struck words</em> go.</p>
+              <p id="adapt-diff-m"></p>
+              <div class="qc-actions">
+                <button class="btn primary" id="adapt-apply-m">Apply</button>
+                <button class="btn" id="adapt-x-m">Keep mine</button>
+              </div>
+            </div>
+
+            <!-- Guidance lives with the style it governs, right under its box. -->
+            <div class="guidance-row" id="guidance-field">
+              <label for="adv-guidance">Guidance
+                <button type="button" class="help" aria-label="What this means" title="Levels how strictly the model obeys the style: higher sticks to your words, lower freestyles around them. Auto picks each engine's own normal - 1 on Fast, 7 on Detailed; the scales differ, so 7 there is not extreme."><svg class="icon"><use href="#i-help"/></svg></button>
+              </label>
+              <input type="number" id="adv-guidance" min="0" max="10" step="0.5" placeholder="auto">
+            </div>
+
+            <div class="presets" id="preset-picks"></div>
+
+            <!-- Tempo, key and time belong to the style they shape: between
+                 the one-of choices and the chip rows, as designed. -->
+            <div class="grid4 style-numbers">
+              <div class="field">
+                <label for="bpm">Tempo <em class="counter" id="bpm-out"></em></label>
+                <input type="range" id="bpm" min="0" max="200" step="1" value="0">
+              </div>
+              <div class="field"><label for="keyscale">Key</label><select id="keyscale"></select></div>
+              <div class="field"><label for="timesignature">Time</label><select id="timesignature"></select></div>
+            </div>
+
+            <div class="presets" id="preset-chips"></div>
+          </div>
+          </div>
+          </details>
+
+          <details class="acc">
+          <summary>Lyrics &amp; voice</summary>
+          <div class="acc-body">
+          <div class="field">
+            <div class="voices-row">
+              <label>Voices
+                <span class="switch"><input type="checkbox" id="has-voices"><span id="voices-label">off</span></span>
+                <button type="button" class="help" aria-label="What this means" title="Structure tags belong in the lyrics, never in the style. This field is what the model reads when it plans the arrangement. About 90 to 140 words per 47 seconds."><svg class="icon"><use href="#i-help"/></svg></button>
+              </label>
+              <span class="lang-inline" id="lang-field">
+                <label for="vocal-language">Language</label>
+                <select id="vocal-language"></select>
+              </span>
+            </div>
+            <div id="lyrics-wrap" hidden>
+              <div class="tagbar" id="tagbar"></div>
+              <textarea id="lyrics" rows="8" spellcheck="false" placeholder="[Intro]&#10;[whispered]&#10;&#10;[Chorus]&#10;[harmonies]&#10;OPEN WHAT WAS SEALED AWAY"></textarea>
+            </div>
+          </div>
+          </div>
+          </details>
+
+          <details class="acc">
+          <summary>Options</summary>
+          <div class="acc-body">
+          <div class="grid4">
+            <div class="field">
+              <label for="duration">Length <em class="counter" id="duration-out"></em></label>
+              <input type="range" id="duration" min="4" max="300" step="1" value="45">
+            </div>
+            <div class="field">
+              <label for="seed">Seed</label>
+              <div class="row">
+                <input type="number" id="seed" step="1">
+                <button class="btn icon" id="reseed" title="New seed"><svg class="icon"><use href="#i-dice"/></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="variations">Takes <em class="counter" id="variations-out"></em></label>
+              <input type="range" id="variations" min="1" max="4" step="1" value="2">
+            </div>
+            <div class="field wide">
+              <label>Quality</label>
+              <div class="seg" id="prefer"></div>
+            </div>
+            <div class="field" id="planner-field" hidden>
+              <label>Planner</label>
+              <div class="seg" id="planner"></div>
+            </div>
+          </div>
+
+          <div class="adv-body" id="adv-body"></div>
+          </div>
+          </details>
+
+          <details class="acc">
+          <summary>Output</summary>
+          <div class="acc-body">
+          <div class="adv-body" id="output-body"></div>
+          </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <footer class="transport">
+      <button class="btn primary big" id="render">Make music</button>
+      <button class="btn" id="cancel" hidden><svg class="icon"><use href="#i-stop"/></svg></button>
+      <div class="prog">
+        <div class="prog-line"><span id="prog-stage"></span><span class="quiet" id="prog-count"></span></div>
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+      </div>
+      <img class="badge" src="assets/qvac-badge.svg" alt="Built with QVAC SDK" height="36">
+    </footer>
+  </section>
+
+  <!-- ============ takes ============ -->
+  <aside class="takes">
+    <div class="lib-note side-ref" id="ref-note" hidden></div>
+    <header class="takes-head">
+      <h2>Takes</h2>
+      <span class="quiet" id="takes-count"></span>
+    </header>
+    <div class="scroll" id="takes-list"></div>
+  </aside>
+</main>
+
+<!-- ============ voice view ============ -->
+<section class="view-library" id="view-voice" hidden>
+  <div class="library-page scroll">
+    <h2>Text to speech</h2>
+    <p class="quiet">Write the words, pick a voice, and the spoken wav lands in the Library, ready to play, download, cover or mix. Runs on this machine, like everything here.</p>
+    <div class="field">
+      <textarea id="vo-text" rows="5" spellcheck="false" placeholder="Welcome, you made it just in time."></textarea>
+    </div>
+    <div class="voices-row">
+      <span class="lang-inline">
+        <label for="vo-voice">Voice</label>
+        <select id="vo-voice">
+          <option value="M1">Male 1</option>
+          <option value="M2">Male 2</option>
+          <option value="F1">Female 1</option>
+          <option value="F2">Female 2</option>
+        </select>
+      </span>
+      <span class="lang-inline">
+        <label for="vo-lang">Language</label>
+        <select id="vo-lang">
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="pt">Portuguese</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="it">Italian</option>
+          <option value="ko">Korean</option>
+          <option value="ja">Japanese</option>
+        </select>
+      </span>
+      <button class="btn primary" id="vo-speak">Speak it</button>
+    </div>
+    <p class="quiet" id="vo-note" hidden></p>
+    <div id="vo-actions" hidden>
+      <div class="take-row">
+        <button class="btn icon" id="vo-play"><svg class="icon"><use href="#i-play"/></svg></button>
+        <canvas class="wave" id="vo-wave"></canvas>
+      </div>
+      <div class="voices-row" style="margin-top:8px">
+        <button class="verb" id="vo-export">Export…</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ create voice view ============ -->
+<section class="view-library" id="view-createvoice" hidden>
+  <div class="library-page scroll">
+    <h2>Create a voice</h2>
+    <p class="quiet">Clone a voice from one clean recording: 10 to 30 seconds of natural speech, no music or noise, plus the exact words it says. Only voices you have the rights to. The new voice joins the picker in the Voice tab.</p>
+    <div class="field">
+      <label for="cv-name">Voice name</label>
+      <input type="text" id="cv-name" placeholder="My narrator" spellcheck="false">
+    </div>
+    <div class="field">
+      <label>Recording</label>
+      <div class="voices-row">
+        <button class="verb" id="cv-pick">Choose audio file</button>
+        <span class="quiet" id="cv-file-name">none</span>
+        <input type="file" id="cv-file" accept="audio/*" hidden>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cv-transcript">What the recording says, word for word</label>
+      <textarea id="cv-transcript" rows="4" spellcheck="false" placeholder="Welcome, you made it just in time. Tonight we're going to try something quietly extraordinary…"></textarea>
+    </div>
+    <div class="voices-row">
+      <button class="btn primary" id="cv-create">Create voice</button>
+    </div>
+    <h2 style="margin-top:28px">Your voices</h2>
+    <ul class="lib" id="cv-list"></ul>
+  </div>
+</section>
+
+<!-- ============ sound effects view (MOSS-SoundEffect v2) ============ -->
+<section class="view-library" id="view-soundfx" hidden>
+  <div class="library-page scroll">
+    <h2>Sound effects</h2>
+    <div class="field">
+      <label for="fx-text">Sound</label>
+      <textarea id="fx-text" rows="3" spellcheck="false" placeholder="Rain on a tin roof, distant thunder"></textarea>
+    </div>
+    <div class="voices-row">
+      <span class="lang-inline">
+        <label for="fx-seconds">Length</label>
+        <select id="fx-seconds"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="15">15 s</option><option value="30">30 s</option></select>
+      </span>
+      <span class="lang-inline">
+        <label for="fx-quality">Quality</label>
+        <select id="fx-quality"><option value="fast">Fast, about 25 s</option><option value="standard" selected>Standard, about 50 s</option><option value="best">Best, about 100 s</option></select>
+      </span>
+      <span class="lang-inline">
+        <label for="fx-avoid">Avoid</label>
+        <input type="text" id="fx-avoid" placeholder="music, voices" spellcheck="false">
+      </span>
+      <button class="btn primary" id="fx-make">Make the sound</button>
+    </div>
+    <p class="quiet" id="fx-note" hidden></p>
+    <div id="fx-actions" hidden>
+      <div class="take-row">
+        <button class="btn icon" id="fx-play" aria-label="Play the sound"><svg class="icon"><use href="#i-play"/></svg></button>
+        <canvas class="wave" id="fx-wave"></canvas>
+      </div>
+    </div>
+    <h2 class="list-head">Your sounds</h2>
+    <ul class="lib" id="fx-list"></ul>
+    <p class="empty-line" id="fx-empty">Sounds you make land here and in the Library.</p>
+  </div>
+</section>
+
+<!-- ============ arrange view: the composer ============ -->
+<section class="view-library" id="view-arrange" hidden>
+  <div class="library-page arrange-page scroll">
+    <div class="arrange-head">
+      <h2>Arrange</h2>
+      <span class="lib-meta" id="ar-total"></span>
+    </div>
+    <div class="ar-ruler" id="ar-ruler" aria-hidden="true"></div>
+    <ol class="ar-tracks" id="ar-tracks"></ol>
+    <p class="empty-line" id="ar-empty">Add takes, sounds and voices, then drag them into place.</p>
+    <div class="voices-row">
+      <span class="lang-inline">
+        <label for="ar-add">Add</label>
+        <select id="ar-add"></select>
+      </span>
+      <button class="verb" id="ar-add-btn">Add track</button>
+      <button class="btn primary" id="ar-mix">Mix</button>
+    </div>
+    <p class="quiet" id="ar-note" hidden></p>
+    <div id="ar-actions" hidden>
+      <div class="take-row">
+        <button class="btn icon" id="ar-play" aria-label="Play the mix"><svg class="icon"><use href="#i-play"/></svg></button>
+        <canvas class="wave" id="ar-wave"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ library view ============ -->
+<section class="view-library" id="view-library" hidden>
+  <div class="library-page scroll">
+    <h2>Uploads</h2>
+    <p class="quiet">Songs you dropped in, sounds and mixes. Cover one in the style on the sheet.</p>
+    <ul class="lib" id="lib-list"></ul>
+  </div>
+</section>
+
+</div><!-- work -->
+</div><!-- shell -->
+
+<div class="sheetover" id="detail" hidden>
+  <div class="sheetover-card">
+    <header>
+      <h3>This machine</h3>
+      <button class="btn icon" id="detail-x"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="scroll" id="detail-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><svg class="icon"><use id="toast-icon" href="#i-warn"/></svg><p id="toast-text"></p><button class="btn icon" id="toast-x"><svg class="icon"><use href="#i-x"/></svg></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
